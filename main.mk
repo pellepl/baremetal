@@ -232,7 +232,7 @@ $(target).elf: $(objfiles) $(asobjfiles)
 	@$(ECHO) "LD\t$@"
 	$(v)$(XLD) $(_ldflags) -o $@ $(OBJFILES_EXTRA_FIRST) $(objfiles) $(asobjfiles) $(OBJFILES_EXTRA_LAST) $(LIBS) $(_ldflags_late)
 ifneq ($(OS),Windows_NT)
-	$(v)size $@
+	$(v)$(toolchain)size $@
 endif
 	$(v)$(ECHO) "BUILD.commit: $(build_info_git_commit)" > $(target).build
 	$(v)$(ECHO) "BUILD.branch: $(build_info_git_branch)" >> $(target).build
