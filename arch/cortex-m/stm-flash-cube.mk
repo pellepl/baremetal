@@ -35,12 +35,14 @@ STM32_ARM_GDB_CLI := $(lastword $(sort $(wildcard \
 	/opt/st/stm32cubeide_*/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.*.linux64_*/tools/bin/arm-none-eabi-gdb \
 	/usr/local/STMicroelectronics/STM32Cube/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.*.linux64_*/tools/bin/arm-none-eabi-gdb \
 )))
-ifneq "$(TOOLCHAIN_DIR)" ""
-TOOLCHAIN_GDB ?= $(TOOLCHAIN_DIR)/bin/$(CROSS_COMPILE)gdb
+ifneq "$(strip $(TOOLCHAIN_DIR))" ""
+TOOLCHAIN_GDB ?= $(toolchain)gdb$(exe)
+else ifneq "$(shell command -v $(toolchain)gdb$(exe) 2>/dev/null)" ""
+TOOLCHAIN_GDB ?= $(toolchain)gdb$(exe)
 else ifneq "$(STM32_ARM_GDB_CLI)" ""
 TOOLCHAIN_GDB ?= $(STM32_ARM_GDB_CLI)
 else
-TOOLCHAIN_GDB ?= $(CROSS_COMPILE)gdb
+TOOLCHAIN_GDB ?= $(toolchain)gdb$(exe)
 endif
 
 ifneq "$(findstring /,$(PROG))" ""

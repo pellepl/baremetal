@@ -6,7 +6,7 @@
 # If DEVICE_FILTER is defined, only devices whose id has a substring match are operated on.
 # If DEVICE_FILE is defined, only devices whose id are listed in given file (one id per line) are operated on.
 
-TOOLCHAIN_GDB ?= $(TOOLCHAIN_DIR)/bin/$(CROSS_COMPILE)gdb
+TOOLCHAIN_GDB ?= $(toolchain)gdb$(exe)
 
 
 ifeq "$(OPENOCD_DEBUGGER)" "stlink-v2"

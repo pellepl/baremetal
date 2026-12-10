@@ -33,7 +33,7 @@ CC_OPTIMISATION ?= s
 VERBOSE ?= @
 
 v = $(VERBOSE)
-toolchain = $(TOOLCHAIN_DIR)/bin/$(CROSS_COMPILE)
+toolchain = $(if $(strip $(TOOLCHAIN_DIR)),$(TOOLCHAIN_DIR)/bin/)$(CROSS_COMPILE)
 target = $(TARGET_DIR)/$(TARGETNAME)
 
 all:: $(target).hex
@@ -53,10 +53,10 @@ $(warning ############################################################)
 $(error Old make)
 endif
 
-ifeq "$(wildcard $(XCC))" ""
+ifeq "$(shell command -v $(XCC) 2>/dev/null)" ""
 $(warning ############################################################)
-$(warning Cannot find a compiler. Make sure TOOLCHAIN_DIR and)
-$(warning CROSS_COMPILE are set. See the README.)
+$(warning Cannot find a compiler. Check CROSS_COMPILE and either)
+$(warning TOOLCHAIN_DIR or PATH. See the README.)
 $(warning "$(XCC)")
 $(warning ############################################################)
 NO_BUILD_INFO_COMPILER := 1
@@ -112,9 +112,9 @@ else
 endif
 
 ifeq "$(GCC_AS_LD)" "0"
-  # see if we find libc and libgcc
-  libgcc_dir := $(dir $(shell find $(TOOLCHAIN_DIR) -name "libgcc.a" | head -n 1))
-  libc_dir := $(dir $(shell find $(TOOLCHAIN_DIR) -name "libc.a" | head -n 1))
+  # Ask the compiler for libraries matching the selected target and ABI.
+  libgcc_dir := $(dir $(wildcard $(shell $(XCC) $(CFLAGS) -print-libgcc-file-name)))
+  libc_dir := $(dir $(wildcard $(shell $(XCC) $(CFLAGS) -print-file-name=libc.a)))
 
   ifneq "$(libgcc_dir)" ""
     LIBS += -L $(libgcc_dir)

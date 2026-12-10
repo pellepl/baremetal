@@ -14,7 +14,7 @@ NRFJPROG ?= nrfjprog
 JLINK ?= JLinkExe
 JLINK_GDBSERVER ?= JLinkGDBServerCLExe
 
-TOOLCHAIN_GDB ?= $(TOOLCHAIN_DIR)/bin/$(CROSS_COMPILE)gdb
+TOOLCHAIN_GDB ?= $(toolchain)gdb$(exe)
 
 ifeq "$(PROC)" "nrf52833"
 SOFTDEVICE_PREFIX ?= s140
