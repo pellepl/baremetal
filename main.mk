@@ -140,7 +140,7 @@ NO_BUILD_INFO_GIT := 1
 endif
 ifndef NO_BUILD_INFO_GIT
 build_info_git_commit := "$(shell git rev-parse --short HEAD)"
-build_info_git_branch := "$(shell git rev-parse --abbrev-ref HEAD)$(shell git diff-index --quiet HEAD -- || echo -dirty)"
+build_info_git_branch := "$(shell git rev-parse --abbrev-ref HEAD)$(shell git diff --quiet HEAD -- || echo -dirty)"
 build_info_git_tag := "$(shell tag=$$(git describe --tags --abbrev=0 2>/dev/null); \
 	if [ -n "$$tag" ]; then \
 		count=$$(git rev-list --count "$$tag"..HEAD); \
