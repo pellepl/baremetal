@@ -5,6 +5,9 @@ proc_dir := $(family_dir)/$(PROC)
 mdk_dir := $(family_dir)/mdk
 cc-flags-fpu = -mfloat-abi=hard -mfpu=fpv5-sp-d16
 
+# The vendor startup calls newlib's constructor runner without CRT start files.
+CFILES += $(family_dir)/crt_hooks_stm32u3.c
+
 ifndef NO_STM32_TEMPLATE_SYSTEM_FILE
 CFILES += $(mdk_dir)/STM32U3xx/Source/Templates/system_stm32u3xx.c
 endif
